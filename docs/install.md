@@ -16,5 +16,5 @@ Training is not part of the lab's pipeline: it needs a GPU, downloads the pretra
 
 1. Create a Python 3.10 environment: `python -m venv .venv`, then `.\.venv\Scripts\Activate.ps1`.
 2. Install PyTorch for your CUDA version first, for example `pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118`.
-3. Then the rest: `pip install -U openmim`, `mim install mmengine`, `mim install "mmcv>=2.0.0"`, `pip install mmdet ultralytics jupyterlab pycocotools opencv-python pandas matplotlib fpdf2`.
+3. Then the rest: `pip install "setuptools~=60.2"` first (openxlab, which `openmim` pulls in, pins it, and pip's resolver fails otherwise), `pip install -U openmim`, `mim install mmengine`, `mim install "mmcv>=2.0.0"`, `pip install mmdet ultralytics jupyterlab pycocotools opencv-python pandas matplotlib fpdf2`.
 4. Put the dataset in `datasets/minecraft/` with the folders `train`, `valid` and `test`, each holding its images and `annotations.json`, and the video for inference at `datasets/minecraft/video.mp4`. `datasets/` is gitignored.

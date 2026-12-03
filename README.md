@@ -9,6 +9,19 @@ The repository has two halves:
 
 `artifacts/` holds the results of the run behind `report.pdf`: training logs and curves, inference examples and `metrics/metrics_comparison.csv`. The dataset, the video and the trained weights are not in the repository.
 
+## Try it without keys / hardware
+
+Needs only [uv](https://docs.astral.sh/uv/) and Python 3.13 - no dataset, no weights, no GPU, no key:
+
+```powershell
+uv sync --frozen
+.\recipe.ps1 demo
+```
+
+`mobtools/demo.py` draws a tiny COCO dataset of coloured rectangles (train/valid/test, 17 classes) and two made-up training logs under `out\demo\`, then runs `prepare_yolo_dataset`, `analyze_coco_distribution`, `compare_metrics` and `generate_report` on them. It prints "prepared YOLO dataset", the YOLOv8 vs FCOS table, and the path of `out\demo\report.pdf`, next to `distribution.png` and `metrics_comparison.csv`. It runs on the CPU in a few seconds. The numbers are placeholders, not results. `.\recipe.ps1 demo --out <folder>` writes elsewhere.
+
+Training in `notebook.ipynb` is optional: it needs a GPU, the real dataset and the stack in `docs/install.md`.
+
 ## Use
 
 ```python

@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true, Position = 0)]
-    [ValidateSet('build', 'install', 'uninstall', 'clean', 'run', 'publish', 'info', 'test')]
+    [ValidateSet('build', 'install', 'uninstall', 'clean', 'run', 'publish', 'info', 'test', 'demo')]
     [string]$Verb,
     [Parameter(ValueFromRemainingArguments = $true)]
     [string[]]$RunArgs
@@ -72,6 +72,12 @@ try {
             New-Item -ItemType Directory -Force $target | Out-Null
             Copy-Item dist\*.whl $target
             exit 0
+        }
+        'demo' {
+            # Every helper on a generated COCO dataset and made-up logs: no dataset, weights, GPU or key.
+            # Writes to out\demo (or --out <folder>) and prints where the PDF landed.
+            uv run --frozen python -m mobtools.demo @RunArgs
+            exit $LASTEXITCODE
         }
         'info' {
             Write-Host "Name    : $Name"
